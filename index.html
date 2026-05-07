@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming Store | All-in-One</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #0b0e14;
+            --card-bg: #1a1d24;
+            --primary-color: #7000ff;
+            --accent-color: #00ff88;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --nav-bg: rgba(11, 14, 20, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .logo span { color: var(--primary-color); }
+
+        .search-box {
+            background: #252830;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            width: 40%;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary-color);
+            background: #2a2d38;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 100%;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: white; }
+
+        .cart-btn {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--primary-color);
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(to right, rgba(11, 14, 20, 0.9), rgba(11, 14, 20, 0.2)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content { max-width: 600px; }
+        .tag { 
+            color: var(--accent-color); 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            letter-spacing: 2px;
+        }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin: 15px 0; }
+        .hero p { color: var(--text-dim); margin-bottom: 2rem; font-size: 1.1rem; }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover { opacity: 0.9; transform: scale(1.05); }
+
+        /* Store Grid */
+        .store-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #2a2d38;
+        }
+
+        .game-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(112, 0, 255, 0.2);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .game-info { padding: 20px; }
+        .game-info h3 { font-size: 1.2rem; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .category { color: var(--text-dim); font-size: 0.85rem; display: block; margin-bottom: 12px; }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price { font-weight: bold; color: var(--accent-color); font-size: 1.1rem; }
+
+        .btn-add {
+            background: #2a2d38;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover { background: var(--primary-color); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-box { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo" onclick="location.reload()">NEXUS<span>GAMES</span></div>
+            
+            <div class="search-box">
+                <i class="fas fa-search" style="color: #666;"></i>
+                <input type="text" id="searchInput" placeholder="Search games, publishers, and more...">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#">Store</a></li>
+                <li><a href="#">Library</a></li>
+                <li><a href="#">News</a></li>
+            </ul>
+
+            <div class="cart-btn" onclick="alert('Cart functionality coming soon!')">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tag">Exclusive Offer</span>
+                <h1>THE WITCHER 3:<br>WILD HUNT</h1>
+                <p>The most awarded game of a generation. Experience the dark fantasy epic with updated 4K visuals and ray tracing.</p>
+                <button class="btn-primary">GET IT NOW - 70% OFF</button>
+            </div>
+        </section>
+
+        <!-- Store Section -->
+        <section class="store-container">
+            <div class="section-header">
+                <h2>Trending Titles</h2>
+                <div class="filters">
+                    <span style="color: var(--text-dim); font-size: 0.9rem;">Sort by: <b>Popularity</b></span>
+                </div>
+            </div>
+
+            <div class="game-grid" id="gameGrid">
+                <!-- JavaScript will populate this -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. Game Database
+        const games = [
+            { id: 1, title: "Elden Ring: Shadow of Erdtree", price: "$39.99", category: "Action RPG", img: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500" },
+            { id: 2, title: "Cyberpunk 2077", price: "$59.99", category: "Open World", img: "https://images.unsplash.com/photo-1605898835373-02f740d08d23?w=500" },
+            { id: 3, title: "God of War Ragnarok", price: "$69.99", category: "Action", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=500" },
+            { id: 4, title: "Minecraft Legends", price: "$29.99", category: "Strategy", img: "https://images.unsplash.com/photo-1587573089734-09cb99c5a0bc?w=500" },
+            { id: 5, title: "Ghost of Tsushima", price: "$59.99", category: "Adventure", img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500" },
+            { id: 6, title: "Final Fantasy XVI", price: "$69.99", category: "RPG", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" },
+            { id: 7, title: "Call of Duty: Black Ops 6", price: "Free", category: "Shooter", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" },
+            { id: 8, title: "Forza Horizon 5", price: "$49.99", category: "Racing", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500" }
+        ];
+
+        let cartCount = 0;
+        const gameGrid = document.getElementById('gameGrid');
+        const searchInput = document.getElementById('searchInput');
+        const cartBadge = document.getElementById('cart-count');
+
+        // 2. Render Function
+        function displayGames(filterText = "") {
+            gameGrid.innerHTML = "";
+            
+            const filteredGames = games.filter(game => 
+                game.title.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            if (filteredGames.length === 0) {
+                gameGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-dim);">No games found matching "${filterText}"</p>`;
+                return;
+            }
+
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <img src="${game.img}" alt="${game.title}" loading="lazy">
+                    <div class="game-info">
+                        <span class="category">${game.category}</span>
+                        <h3>${game.title}</h3>
+                        <div class="card-footer">
+                            <span class="price">${game.price}</span>
+                            <button class="btn-add" onclick="addToCart(event)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                gameGrid.appendChild(card);
+            });
+        }
+
+        // 3. Cart Functionality
+        function addToCart(event) {
+            // Prevent event bubbling if we had a card click event
+            event.stopPropagation();
+            cartCount++;
+            cartBadge.innerText = cartCount;
+            
+            // Basic animation feedback
+            cartBadge.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                cartBadge.style.transform = "scale(1)";
+            }, 200);
+        }
+
+        // 4. Search Event Listener
+        searchInput.addEventListener('input', (e) => {
+            displayGames(e.target.value);
+        });
+
+        // 5. Initial Load
+        window.onload = () => {
+            displayGames();
+        };
+    </script>
+    <script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "6261808c-619f-495f-b299-5c590783c14f", // The ID of this integration.
+    region: "https://integrations.au-syd.assistant.watson.appdomain.cloud", // The region your integration is hosted in.
+    serviceInstanceID: "1b813f76-3886-4f91-9e8b-2b64d8cd5f30", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+</body>
+</html>
